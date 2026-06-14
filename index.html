@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanskar Yadav | Flight Path Portfolio</title>
+    <meta name="description" content="Portfolio of Sanskar Yadav - Future Commercial Pilot, Technology Enthusiast, and Student Leader.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#071A35',
+                        aviationWhite: '#F7F9FC',
+                        horizonBlue: '#2E86DE',
+                        cloudSilver: '#C7D2E0',
+                        runwayGold: '#D4A437',
+                        cockpitCyan: '#00C8FF',
+                        jetBlack: '#0A0F18',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0A0F18;
+            color: #F7F9FC;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(7, 26, 53, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 200, 255, 0.15);
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(0, 200, 255, 0.4);
+            box-shadow: 0 0 20px rgba(0, 200, 255, 0.1);
+        }
+
+        /* Animated Sky Background & Clouds */
+        .sky-gradient {
+            background: linear-gradient(180deg, #071A35 0%, #0A0F18 100%);
+        }
+
+        .cloud {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        @keyframes floatCloud {
+            0% { transform: translateX(-150%); }
+            100% { transform: translateX(150%); }
+        }
+
+        /* Radar sweep animation */
+        .radar-sweep {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: conic-gradient(from 0deg at 50% 50%, rgba(0, 200, 255, 0.15) 0deg, rgba(0, 200, 255, 0) 90deg);
+            border-radius: 50%;
+            animation: radarRotate 6s linear infinite;
+        }
+
+        @keyframes radarRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Dynamic Flight Path SVG styling */
+        .flight-path-svg line, .flight-path-svg path {
+            stroke-dasharray: 8;
+            animation: dash 30s linear infinite;
+        }
+
+        @keyframes dash {
+            to { stroke-dashoffset: -1000; }
+        }
+
+        /* Gauge Progress Animation */
+        @keyframes fillGauge {
+            from { stroke-dasharray: 0 100; }
+        }
+
+        .gauge-circle {
+            animation: fillGauge 2s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-cockpitCyan selection:text-jetBlack">
+
+    <header class="fixed top-0 left-0 w-full z-50 glass-panel border-b border-opacity-10 px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <i class="fa-solid fa-jet-fighter text-cockpitCyan text-xl animate-pulse"></i>
+            <span class="font-display font-bold tracking-widest text-sm text-aviationWhite">SYS CALLSIGN: <span class="text-runwayGold">PILOT-SANSKAR</span></span>
+        </div>
+        <nav class="hidden md:flex space-x-8 font-display text-xs tracking-wider uppercase">
+            <a href="#home" class="text-cockpitCyan hover:text-white transition">01 // Index</a>
+            <a href="#about" class="text-cloudSilver hover:text-cockpitCyan transition">02 // Profile</a>
+            <a href="#leadership" class="text-cloudSilver hover:text-cockpitCyan transition">03 // Command</a>
+            <a href="#skills" class="text-cloudSilver hover:text-cockpitCyan transition">04 // Gauges</a>
+            <a href="#roadmap" class="text-cloudSilver hover:text-cockpitCyan transition">05 // Flight Plan</a>
+        </nav>
+        <div>
+            <span class="text-xs font-display text-horizonBlue border border-horizonBlue px-2 py-1 rounded">ALT: 29.92 IN HG</span>
+        </div>
+    </header>
+
+    <section id="home" class="relative min-h-screen sky-gradient flex items-center justify-center pt-24 overflow-hidden">
+        <div class="cloud w-[600px] h-[300px] top-1/4 left-0" style="animation: floatCloud 45s linear infinite;"></div>
+        <div class="cloud w-[800px] h-[400px] top-1/2 right-0" style="animation: floatCloud 60s linear infinite; animation-delay: -20s;"></div>
+        
+        <div class="absolute w-[500px] h-[500px] opacity-10 border border-cockpitCyan rounded-full hidden lg:flex items-center justify-center pointer-events-none">
+            <div class="radar-sweep"></div>
+            <div class="w-[300px] h-[300px] border border-dashed border-cockpitCyan rounded-full"></div>
+            <div class="w-[100px] h-[100px] border border-cockpitCyan rounded-full"></div>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10 w-full">
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center space-x-2 bg-navy border border-cockpitCyan/20 px-3 py-1 rounded-full text-xs text-cockpitCyan font-display tracking-widest uppercase">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span>Ready For Takeoff</span>
+                </div>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-display font-900 tracking-tight leading-tight">
+                    Future Pilot. <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-cockpitCyan to-horizonBlue">Tech Enthusiast.</span> <br>
+                    Lifelong Learner.
+                </h1>
+                <p class="text-cloudSilver text-lg max-w-xl mx-auto lg:mx-0">
+                    Aspiring Commercial Pilot driven by discipline, strategic leadership, advanced technological hardware frameworks, and continuous personal performance optimization.
+                </p>
+                <div class="flex flex-wrap justify-center lg:justify-start gap-4 pt-4">
+                    <a href="#roadmap" class="bg-gradient-to-r from-horizonBlue to-cockpitCyan text-jetBlack font-display font-bold text-xs tracking-widest uppercase px-6 py-4 rounded-md shadow-lg shadow-cockpitCyan/20 hover:brightness-110 transition flex items-center space-x-2">
+                        <span>Engage Flight Plan</span>
+                        <i class="fa-solid fa-location-arrow"></i>
+                    </a>
+                    <a href="#contact" class="border border-cloudSilver/30 hover:border-cockpitCyan text-aviationWhite font-display font-bold text-xs tracking-widest uppercase px-6 py-4 rounded-md transition">
+                        Establish Contact
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center">
+                    <div class="absolute inset-0 border border-dashed border-cockpitCyan/40 rounded-full animate-[spin_40s_linear_infinite]"></div>
+                    <div class="absolute inset-2 border-2 border-runwayGold/30 rounded-full border-t-transparent border-b-transparent animate-[spin_15s_linear_infinite]"></div>
+                    <div class="absolute -inset-4 border border-horizonBlue/20 rounded-full"></div>
+                    
+                    <div class="w-56 h-56 sm:w-72 sm:h-72 rounded-full overflow-hidden border-4 border-navy shadow-2xl shadow-cockpitCyan/10 relative bg-navy flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-t from-jetBlack via-transparent to-transparent z-10"></div>
+                        <i class="fa-solid fa-user-astronaut text-8xl text-cloudSilver/20 absolute"></i>
+                        <div class="text-center p-6 z-20 space-y-1">
+                            <p class="font-display font-bold text-runwayGold tracking-wider text-xl">SANSKAR YADAV</p>
+                            <p class="text-xs text-cockpitCyan font-display uppercase tracking-widest">Flight Deck Officer</p>
+                            <p class="text-[10px] text-cloudSilver/60 pt-2 border-t border-cloudSilver/20">GPS // CLASS 9C</p>
+                        </div>
+                    </div>
+
+                    <span class="absolute -top-1 font-display text-[9px] text-runwayGold font-bold">N 360°</span>
+                    <span class="absolute -right-2 font-display text-[9px] text-cockpitCyan font-bold">E 090°</span>
+                    <span class="absolute -bottom-1 font-display text-[9px] text-cockpitCyan font-bold">S 180°</span>
+                    <span class="absolute -left-2 font-display text-[9px] text-cockpitCyan font-bold">W 270°</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-1 opacity-60">
+            <span class="text-[10px] font-display uppercase tracking-widest text-cloudSilver">Scroll Path</span>
+            <div class="w-1 h-8 border border-cloudSilver/30 rounded-full relative overflow-hidden">
+                <div class="w-full h-3 bg-cockpitCyan absolute top-0 animate-[bounce_2s_infinite]"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 relative px-6 border-t border-cloudSilver/5">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <div class="lg:col-span-5 space-y-6">
+                    <p class="font-display text-xs tracking-widest text-cockpitCyan uppercase">// Pilot Profile Logbook</p>
+                    <h2 class="text-3xl font-display font-bold tracking-tight">Personal Telemetry</h2>
+                    
+                    <div class="glass-panel p-6 rounded-xl space-y-4 font-display">
+                        <div class="flex justify-between border-b border-cloudSilver/10 pb-2">
+                            <span class="text-cloudSilver text-sm">CADET ID:</span>
+                            <span class="text-aviationWhite text-sm font-bold">SY-2026-09C</span>
+                        </div>
+                        <div class="flex justify-between border-b border-cloudSilver/10 pb-2">
+                            <span class="text-cloudSilver text-sm">FULL NAME:</span>
+                            <span class="text-aviationWhite text-sm font-bold">Sanskar Yadav</span>
+                        </div>
+                        <div class="flex justify-between border-b border-cloudSilver/10 pb-2">
+                            <span class="text-cloudSilver text-sm">AGE CADENCE:</span>
+                            <span class="text-aviationWhite text-sm font-bold">15 Earth Years</span>
+                        </div>
+                        <div class="flex justify-between border-b border-cloudSilver/10 pb-2">
+                            <span class="text-cloudSilver text-sm">OPERATIONAL BASE:</span>
+                            <span class="text-aviationWhite text-sm font-bold">Agra, India</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-cloudSilver text-sm">ACADEMIC HUB:</span>
+                            <span class="text-runwayGold text-sm font-bold">Gayatri Public School</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-6 lg:pt-12">
+                    <p class="text-cloudSilver text-lg leading-relaxed">
+                        A dedicated student with a structured foundational discipline in aviation principles, technological developments, and psychological framework mechanics. Passionate about cross-functional communication systems, organizational leadership strategies, and precise decision-making constructs required to safely command advanced modern aerospace frameworks.
+                    </p>
+                    
+                    <div class="glass-panel p-6 rounded-xl border-l-4 border-l-horizonBlue flex space-x-4 items-center">
+                        <div class="w-12 h-12 rounded-lg bg-navy border border-horizonBlue/30 flex items-center justify-center text-horizonBlue flex-shrink-0">
+                            <i class="fa-solid fa-graduation-cap text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-display text-horizonBlue uppercase tracking-wider">Current Training Phase</span>
+                            <h3 class="text-lg font-display font-bold text-aviationWhite">Secondary Education - Class 9</h3>
+                            <p class="text-sm text-cloudSilver mt-0.5">Actively driving academic excellence alongside practical extracurricular tactical applications.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="leadership" class="py-24 relative bg-jetBlack/60 px-6 border-t border-cloudSilver/5">
+        <div class="max-w-6xl mx-auto space-y-12">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <p class="font-display text-xs tracking-widest text-runwayGold uppercase">// Command Structure Milestones</p>
+                <h2 class="text-3xl sm:text-4xl font-display font-bold tracking-tight">Leadership Appointments</h2>
+                <p class="text-cloudSilver text-sm">Demonstrated capability in maintaining systemic operational stability, coordinating team metrics, and student representation hierarchies.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-panel p-6 rounded-xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-horizonBlue/5 rounded-bl-full pointer-events-none flex items-center justify-center pt-4 pr-4 transition-all group-hover:bg-horizonBlue/10">
+                        <i class="fa-solid fa-crown text-horizonBlue text-lg"></i>
+                    </div>
+                    <span class="text-xs font-display text-horizonBlue font-bold block uppercase tracking-widest">Rank 01</span>
+                    <h3 class="text-xl font-display font-bold mt-2 text-aviationWhite">Vice Captain</h3>
+                    <p class="text-xs font-display text-runwayGold tracking-wider mb-4 uppercase">Air House Command</p>
+                    <p class="text-sm text-cloudSilver">Elected to guide operations, organize house assemblies, and maintain performance matrix alignments for squadron cohorts.</p>
+                </div>
+
+                <div class="glass-panel p-6 rounded-xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-cockpitCyan/5 rounded-bl-full pointer-events-none flex items-center justify-center pt-4 pr-4 transition-all group-hover:bg-cockpitCyan/10">
+                        <i class="fa-solid fa-id-badge text-cockpitCyan text-lg"></i>
+                    </div>
+                    <span class="text-xs font-display text-cockpitCyan font-bold block uppercase tracking-widest">Rank 02</span>
+                    <h3 class="text-xl font-display font-bold mt-2 text-aviationWhite">Cabinet Member</h3>
+                    <p class="text-xs font-display text-cloudSilver tracking-wider mb-4 uppercase">School Executive Council</p>
+                    <p class="text-sm text-cloudSilver">Collaborating with school leadership structures to execute institution-wide operations, discipline strategies, and activities.</p>
+                </div>
+
+                <div class="glass-panel p-6 rounded-xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-runwayGold/5 rounded-bl-full pointer-events-none flex items-center justify-center pt-4 pr-4 transition-all group-hover:bg-runwayGold/10">
+                        <i class="fa-solid fa-clipboard-list text-runwayGold text-lg"></i>
+                    </div>
+                    <span class="text-xs font-display text-runwayGold font-bold block uppercase tracking-widest">Rank 03</span>
+                    <h3 class="text-xl font-display font-bold mt-2 text-aviationWhite">Class Monitor</h3>
+                    <p class="text-xs font-display text-cloudSilver tracking-wider mb-4 uppercase">Tactical Classroom Lead</p>
+                    <p class="text-sm text-cloudSilver">Managing day-to-day internal workspace structural dynamics, facilitating resource allocation, and peer conflict resolution paths.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-24 relative px-6 border-t border-cloudSilver/5">
+        <div class="max-w-6xl mx-auto space-y-12">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <p class="font-display text-xs tracking-widest text-cockpitCyan uppercase">// Avionic Subsystem Telemetry</p>
+                <h2 class="text-3xl font-display font-bold tracking-tight">Core Competencies & Gauges</h2>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+                <div class="glass-panel p-6 rounded-xl flex flex-col items-center text-center space-y-4">
+                    <div class="relative w-24 h-24">
+                        <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                            <path class="text-navy" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path class="text-cockpitCyan gauge-circle" stroke-width="3" stroke-dasharray="90, 100" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center font-display font-bold text-xs text-cockpitCyan">90%</div>
+                    </div>
+                    <span class="font-display text-xs tracking-wider uppercase font-bold text-aviationWhite">Leadership</span>
+                </div>
+
+                <div class="glass-panel p-6 rounded-xl flex flex-col items-center text-center space-y-4">
+                    <div class="relative w-24 h-24">
+                        <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                            <path class="text-navy" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path class="text-horizonBlue gauge-circle" stroke-width="3" stroke-dasharray="85, 100" stroke-linecap="round" stroke="currentColor" fill="none"
